@@ -447,17 +447,10 @@
         width: 100% !important;
       }
 
-      /* Thumbnails — <img> (F1–F5) */
+      /* Thumbnails — all six project cards are real <img>s now */
       img.frame-wrap {
         width: 100% !important;
         height: auto !important;
-        max-width: 100% !important;
-      }
-
-      /* Thumbnails — <div> (F6 Design Domain, F7 GSA Project) */
-      div.frame-wrap {
-        width: 100% !important;
-        height: 140px !important;
         max-width: 100% !important;
       }
 
@@ -923,35 +916,7 @@
       </div>
     </a>
 
-    <!-- 6. Smithsonian Masterplan -->
-    <a href="#" class="flex items-center group" style="padding: 22px 0 6px 0;">
-      <div class="flex justify-end" style="width:37%; padding-right:18px;">
-        <div class="text-right">
-          <div class="ml-auto mb-3 overflow-hidden bg-black" style="width:27px;height:27px;">
-            <svg viewBox="0 0 27 27" width="27" height="27" xmlns="http://www.w3.org/2000/svg">
-              <rect width="27" height="27" fill="#000"/>
-              <!-- starburst -->
-              <g transform="translate(13.5,13.5)">
-                <line x1="0" y1="-8" x2="0" y2="8" stroke="white" stroke-width="1"/>
-                <line x1="-8" y1="0" x2="8" y2="0" stroke="white" stroke-width="1"/>
-                <line x1="-5.7" y1="-5.7" x2="5.7" y2="5.7" stroke="white" stroke-width="1"/>
-                <line x1="5.7" y1="-5.7" x2="-5.7" y2="5.7" stroke="white" stroke-width="1"/>
-              </g>
-            </svg>
-          </div>
-          <div style="font-size:13px; font-weight:400; line-height:1.3;">Design Domain</div>
-          <div class="text-big-gray uppercase" style="font-size:10px; letter-spacing:0.12em; margin-top:3px;">Washington DC, United States</div>
-        </div>
-      </div>
-      <div style="width:63%;">
-        <div class="frame-wrap" style="width:377px; height:212px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#fff; gap:6px;">
-          <span style="font-family:'Cormorant Garamond', Georgia, serif; font-size:26px; font-weight:300; letter-spacing:0.22em; text-transform:uppercase; color:#111;">Design Domain</span>
-          <span style="font-family:'Cormorant Garamond', Georgia, serif; font-size:11px; font-weight:400; letter-spacing:0.28em; text-transform:uppercase; color:#999;">Portfolio</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- 7. House for a Music Lover -->
+    <!-- 6. House for a Music Lover -->
     <a href="#" class="flex items-center group" style="padding: 22px 0 6px 0;">
       <div class="flex justify-end" style="width:37%; padding-right:18px;">
         <div class="text-right">
@@ -973,14 +938,13 @@
             </svg>
           </div>
           <div style="font-size:13px; font-weight:400; line-height:1.3;">House for a Music Lover</div>
-          <div class="text-big-gray uppercase" style="font-size:10px; letter-spacing:0.12em; margin-top:3px;">Project Brief</div>
+          <div class="text-big-gray uppercase" style="font-size:10px; letter-spacing:0.12em; margin-top:3px;">Glasgow, First Year</div>
         </div>
       </div>
       <div style="width:63%;">
-        <div class="frame-wrap" style="width:377px; height:212px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#fff; gap:6px;">
-          <span style="font-family:'Cormorant Garamond', Georgia, serif; font-size:11px; font-weight:400; letter-spacing:0.3em; text-transform:uppercase; color:#bbb;">First</span>
-          <span style="font-family:'Cormorant Garamond', Georgia, serif; font-size:26px; font-weight:300; letter-spacing:0.18em; text-transform:uppercase; color:#111;">GSA Project</span>
-        </div>
+        <img src="music-lover-hero.webp"
+             alt="House for a Music Lover" class="frame-wrap" style="width:377px; height:212px; object-fit:cover; display:block;"
+             loading="lazy" decoding="async">
       </div>
     </a>
 
@@ -1389,20 +1353,6 @@
           'groupjournal_pages/page-18.webp',
           'groupjournal_pages/page-19.webp'
         ] },
-      { slug: 'Smithsonian+Masterplan',
-        colors: ['7a9870','6a8860','8aa880','78a06e','5a7850','709068','7a9870','6a8860','8aa880','78a06e'],
-        images: [
-          'planjournal_pages/plan-1.webp',
-          'planjournal_pages/journal-1.webp',
-          'planjournal_pages/journal-2.webp',
-          'planjournal_pages/journal-3.webp',
-          'planjournal_pages/journal-4.webp',
-          'planjournal_pages/journal-5.webp',
-          'planjournal_pages/journal-6.webp',
-          'planjournal_pages/journal-7.webp',
-          'planjournal_pages/journal-8.webp',
-          'planjournal_pages/journal-9.webp'
-        ] },
       { slug: 'Materialism',               colors: ['c0b8c8','a8a0b0','c4bcd0'] }
     ];
 
@@ -1449,10 +1399,10 @@
       'cheese_pages/page-9.webp'
     ]];
 
-    // Sub-gallery for F7.1 → House for a Music Lover (pages 02–21, skip page-01)
-    projects[6].subGalleries = [[]];
+    // Sub-gallery for F6.1 → House for a Music Lover (pages 02–21, skip page-01)
+    projects[5].subGalleries = [[]];
     for (var _si7 = 2; _si7 <= 21; _si7++) {
-      projects[6].subGalleries[0].push('musiclover_pages/page-' + (_si7 < 10 ? '0' : '') + _si7 + '.webp');
+      projects[5].subGalleries[0].push('musiclover_pages/page-' + (_si7 < 10 ? '0' : '') + _si7 + '.webp');
     }
 
     // ── Wrap each thumbnail in .project-image ────────────────────────────
@@ -1862,7 +1812,7 @@
       activeRow = rowEl;
 
       // Passthrough: project has only a sub-gallery — skip the main strip
-      if (p.subGalleries && p.subGalleries[0] && (idx === 1 || idx === 2 || idx === 6 || ((!p.images || !p.images.length) && (!p.colors || !p.colors.length)))) {
+      if (p.subGalleries && p.subGalleries[0] && (idx === 1 || idx === 2 || idx === 5 || ((!p.images || !p.images.length) && (!p.colors || !p.colors.length)))) {
         ig.dataset.passthrough = '1';
         setTimeout(function () { openSubGallery(idx, 0, p.subGalleries[0]); }, 80);
         return;
@@ -1930,7 +1880,7 @@
         body: 'This project taught me to design narrative through space — to make a room carry guilt, distance, and memory without a single prop explaining it. The biggest lesson was restraint: light, reflection, and one structural idea did more than detail ever could.' }
     ];
 
-    // ── F7.1 editorial text cards (House for a Music Lover) ─────────────
+    // ── F6.1 editorial text cards (House for a Music Lover) ─────────────
     var f71Texts = [
       { after: 0,  num: '00', title: 'Opening',
         body: 'A house for a music lover. My first project at GSA: design a calm, private home for the composer Max Richter — a place that feels like an extension of his music, on a difficult narrow site.' },
@@ -2027,7 +1977,7 @@
       if (parentIdx === 2 && itemIdx === 0) {
         f31Texts.forEach(function (t) { textMap[t.after] = t; });
       }
-      if (parentIdx === 6 && itemIdx === 0) {
+      if (parentIdx === 5 && itemIdx === 0) {
         f71Texts.forEach(function (t) { textMap[t.after] = t; });
       }
 

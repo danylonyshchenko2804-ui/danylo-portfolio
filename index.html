@@ -1269,38 +1269,17 @@
     // ── Gallery data (6 images per project) ──────────────────────────────
     var projects = [
       { slug: 'EVE+Music+Hall',
-        colors: ['c4bdb0','b8b0a4','ccc5bc','d4cec8','aba59e','bfb8b0','c4bdb0','c8c2bc','b4ada6','cac3ba','d0cac4','a8a29c','bcb5ae','c4bdb0','c0b9b2','b0a9a2','ccc5be','d2ccc6','a6a09a','bab3ac','c2bbb4','c6bfb8','b2aba4','cec7c0','d4cec8','aaa49e','b8b1aa','c0b9b2','cac3bc','b6afa8'],
+        colors: ['c4bdb0','b8b0a4','ccc5bc','d4cec8','aba59e','bfb8b0'],
+        // Curated 6-image showcase sequence (was all 30 raw folio pages) —
+        // hero → concept → plan → elevation → cylinders → material detail,
+        // matching Floral_Core_Narrative.md. Captioned via f1TopTexts above.
         images: [
-          'folio2_pages/page-01.webp',
-          'folio2_pages/page-02.webp',
-          'folio2_pages/page-03.webp',
-          'folio2_pages/page-04.webp',
-          'folio2_pages/page-05.webp',
-          'folio2_pages/page-06.webp',
-          'folio2_pages/page-07.webp',
-          'folio2_pages/page-08.webp',
-          'folio2_pages/page-09.webp',
-          'folio2_pages/page-10.webp',
-          'folio2_pages/page-11.webp',
-          'folio2_pages/page-12.webp',
-          'folio2_pages/page-13.webp',
-          'folio2_pages/page-14.webp',
-          'folio2_pages/page-15.webp',
-          'folio2_pages/page-16.webp',
-          'folio2_pages/page-17.webp',
-          'folio2_pages/page-18.webp',
-          'folio2_pages/page-19.webp',
           'folio2_pages/page-20.webp',
-          'folio2_pages/page-21.webp',
-          'folio2_pages/page-22.webp',
-          'folio2_pages/page-23.webp',
-          'folio2_pages/page-24.webp',
-          'folio2_pages/page-25.webp',
-          'folio2_pages/page-26.webp',
-          'folio2_pages/page-27.webp',
-          'folio2_pages/page-28.webp',
-          'folio2_pages/page-29.webp',
-          'folio2_pages/page-30.webp'
+          'folio2_pages/page-02.webp',
+          'folio2_pages/page-07.webp',
+          'folio2_pages/page-10.webp',
+          'folio2_pages/page-19.webp',
+          'folio2_pages/page-15.webp'
         ] },
       { slug: 'NOT+A+HOTEL+Setouchi',
         colors: ['5c8fa0','4a7d8e','6a9db0','789eb8','3d6d7e','5587a0','5c8fa0','4a7d8e','6a9db0'],
@@ -1405,10 +1384,14 @@
       { slug: 'Materialism',               colors: ['c0b8c8','a8a0b0','c4bcd0'] }
     ];
 
-    // Sub-gallery for F1.1 → InDesign Presentation / Springburn (27 pages)
-    projects[0].subGalleries = [[]];
+    // Sub-gallery for F1.6 → InDesign Presentation / Springburn research deck
+    // (27 pages). Lives on the LAST curated image (index 5), not index 0 —
+    // index 0 is now the hero shot and shouldn't double as a sub-gallery
+    // portal.
+    projects[0].subGalleries = [];
+    projects[0].subGalleries[5] = [];
     for (var _si = 1; _si <= 27; _si++) {
-      projects[0].subGalleries[0].push('indesign_pages/page-' + (_si < 10 ? '0' : '') + _si + '.webp');
+      projects[0].subGalleries[5].push('indesign_pages/page-' + (_si < 10 ? '0' : '') + _si + '.webp');
     }
 
     // Sub-gallery for F3.1 → Set Design / The Briggait (21 pages)
@@ -1702,17 +1685,77 @@
     var ig3Close = ig3.querySelector('.ig3-close');
     var activeSubSubItem = null;
 
+    // ── F1 top-level editorial text cards (Springburn / The Floral Core) ──
+    // Curates the 6-image showcase sequence with the narrative captions from
+    // Floral_Core_Narrative.md — same insertion pattern as the F1.1/F2.1/etc.
+    // sub-gallery text cards below, just applied at the top level for idx 0.
+    var f1TopTexts = [
+      { after: -1, num: '00', title: 'Springburn Winter Gardens · The Floral Core',
+        body: '"The building was always a flower. The design revealed it." A Victorian glasshouse in Springburn sat derelict for forty years. Instead of forcing a new shape onto it, I grew one from within — an eight-petal Floral Core based on the passion flower once grown there.' },
+      { after: 0, num: '01', title: 'Inside the Core',
+        body: 'A two-storey core threaded with light and planting. Workshops and installations sit below; café and retail above. The section captures the experience the plan promises — warm, green, and alive across both levels.' },
+      { after: 1, num: '02', title: 'The building was always a flower',
+        body: 'Springburn Winter Gardens, a Category-A listed Victorian glasshouse, had stood derelict for over forty years. Rather than erase its history, the project returns it to a public botanical and cultural space — and inserts a contemporary core that grows from within rather than imposing a foreign shape. The forms are drawn from nature: petals, stems, blooms, built as real elements.' },
+      { after: 2, num: '03', title: 'Geometry from the bloom',
+        body: 'The eight-petal geometry of the passion flower organises the entire floor plan. Each petal becomes a different space — so the plant isn\'t a metaphor laid on top; it\'s the literal logic of how you move through the building.' },
+      { after: 3, num: '04', title: 'A flower opening inside a glasshouse',
+        body: 'This elevation shows the vertical relationship between the historic glass structure and the new intervention. The central glazed zone makes the flower appear to open upwards; people and furniture keep the space reading as lively and social.' },
+      { after: 4, num: '05', title: 'Form follows horticulture',
+        body: 'Large glass capsules hold the building\'s living collection — each engineered around its plants\' needs: light, humidity, drainage, air, temperature. They aren\'t display objects; they\'re active growing environments, from tropical species once grown in Victorian glasshouses to native Scottish flora.' },
+      { after: 5, num: '06', title: 'Light through concrete',
+        body: 'A sculptural planting structure cast in light-transmitting concrete. Organic folds and cavities let vegetation emerge straight from the form, while light passing through the material gives it a subtle internal glow — reducing the heaviness of the concrete.' }
+    ];
+
     function openGallery(rowEl, idx) {
       if (activeRow === rowEl && ig.parentNode) { closeGallery(); return; }
 
       closeSubGallery();
       igStrip.innerHTML = '';
+
+      var f1TextMap = null;
+      if (idx === 0) {
+        f1TextMap = {};
+        f1TopTexts.forEach(function (t) { f1TextMap[t.after] = t; });
+      }
+
+      function insertF1TextCard(card, staggerIdx) {
+        var tc = document.createElement('div');
+        tc.className = 'ig2-text-item';
+        tc.style.opacity   = '0';
+        tc.style.transform = 'translateY(30px) scale(0.88)';
+        tc.style.filter    = 'blur(8px)';
+        var inner = document.createElement('div');
+        inner.className = 'ig2-text-inner';
+        var numEl = document.createElement('div');
+        numEl.className = 'ig2-text-num';
+        numEl.textContent = card.num;
+        var titleEl = document.createElement('div');
+        titleEl.className = 'ig2-text-title';
+        titleEl.textContent = card.title;
+        var bodyEl = document.createElement('div');
+        bodyEl.className = 'ig2-text-body';
+        bodyEl.innerHTML = wrapWords(card.body);
+        inner.appendChild(numEl);
+        inner.appendChild(titleEl);
+        inner.appendChild(bodyEl);
+        tc.appendChild(inner);
+        igStrip.appendChild(tc);
+        setTimeout(function () {
+          tc.style.opacity   = '1';
+          tc.style.transform = 'scale(1)';
+          tc.style.filter    = 'blur(0)';
+        }, 320 + staggerIdx * 90);
+        activateWordShift(tc);
+      }
+
+      var f1Stagger = 0;
+      if (f1TextMap && f1TextMap[-1]) insertF1TextCard(f1TextMap[-1], f1Stagger++);
       var p     = projects[idx];
       var count = Math.max(p.colors.length, p.images ? p.images.length : 0);
       var IGS   = 'transform 1.0s cubic-bezier(0.16, 1, 0.3, 1)';
 
       // Warm the cache for this project's sub-gallery one level ahead.
-      if (p.subGalleries) prefetchImages(p.subGalleries[0]);
+      if (p.subGalleries) prefetchImages(p.subGalleries[idx === 0 ? 5 : 0]);
 
       for (var gi = 0; gi < count; gi++) {
         var c   = p.colors[gi] || p.colors[p.colors.length - 1];
@@ -1766,6 +1809,8 @@
             elem.style.filter    = 'blur(0)';
           }, delay);
         })(el, 320 + gi * 90 + Math.random() * 80);
+
+        if (f1TextMap && f1TextMap[gi]) insertF1TextCard(f1TextMap[gi], f1Stagger++);
       }
       igStrip.scrollLeft = 0;
 
@@ -2017,7 +2062,7 @@
       closeSubGallery();
 
       var textMap = {};
-      if (parentIdx === 0 && itemIdx === 0) {
+      if (parentIdx === 0 && itemIdx === 5) {
         f11Texts.forEach(function (t) { textMap[t.after] = t; });
       }
       if (parentIdx === 1 && itemIdx === 0) {

@@ -1384,14 +1384,11 @@
       { slug: 'Materialism',               colors: ['c0b8c8','a8a0b0','c4bcd0'] }
     ];
 
-    // Sub-gallery for F1.6 → InDesign Presentation / Springburn research deck
-    // (27 pages). Lives on the LAST curated image (index 5), not index 0 —
-    // index 0 is now the hero shot and shouldn't double as a sub-gallery
-    // portal.
-    projects[0].subGalleries = [];
-    projects[0].subGalleries[5] = [];
+    // Sub-gallery for F1.1 → InDesign Presentation / Springburn research deck
+    // (27 pages) — trigger sits on the hero image (index 0), as it always did.
+    projects[0].subGalleries = [[]];
     for (var _si = 1; _si <= 27; _si++) {
-      projects[0].subGalleries[5].push('indesign_pages/page-' + (_si < 10 ? '0' : '') + _si + '.webp');
+      projects[0].subGalleries[0].push('indesign_pages/page-' + (_si < 10 ? '0' : '') + _si + '.webp');
     }
 
     // Sub-gallery for F3.1 → Set Design / The Briggait (21 pages)
@@ -1755,7 +1752,7 @@
       var IGS   = 'transform 1.0s cubic-bezier(0.16, 1, 0.3, 1)';
 
       // Warm the cache for this project's sub-gallery one level ahead.
-      if (p.subGalleries) prefetchImages(p.subGalleries[idx === 0 ? 5 : 0]);
+      if (p.subGalleries) prefetchImages(p.subGalleries[0]);
 
       for (var gi = 0; gi < count; gi++) {
         var c   = p.colors[gi] || p.colors[p.colors.length - 1];
@@ -2062,7 +2059,7 @@
       closeSubGallery();
 
       var textMap = {};
-      if (parentIdx === 0 && itemIdx === 5) {
+      if (parentIdx === 0 && itemIdx === 0) {
         f11Texts.forEach(function (t) { textMap[t.after] = t; });
       }
       if (parentIdx === 1 && itemIdx === 0) {
